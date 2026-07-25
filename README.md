@@ -50,8 +50,11 @@ All asset paths are relative, so the site works from a project page
 (`/<repo-name>/`) as well as from a user page or a custom domain. `.nojekyll` is
 present so nothing is filtered on the way out.
 
-To add a share-card preview URL later, set `og:url` and a `<link rel="canonical">`
-in `index.html` — the head is commented at the spot.
+The site is live at
+<https://van007.github.io/pipeline-operations-console-showcase/>. `og:url`,
+`og:image` and `<link rel="canonical">` are absolute and point there; moving to a
+custom domain means editing those four URLs in the head of `index.html` and
+adding a `CNAME` file.
 
 ## What's in here
 
