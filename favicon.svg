@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Pipeline Operations Console">
+  <!-- The header logo tile at favicon scale: accent square, canvas-colored "P".
+       Hex, not tokens: an icon file has no stylesheet. The dark-theme accent is used
+       in both browser themes because the tile is filled, so it reads on a light or a
+       dark tab strip. Note for editors: SVG is parsed as strict XML, and an XML
+       comment may not contain a double hyphen, so CSS variable names cannot be
+       written out here. The radius matches the small radius token (6px). -->
+  <rect width="32" height="32" rx="6" fill="#ff5d2e"/>
+  <text x="16" y="16" fill="#0a0b0d" font-family="Bricolage Grotesque, Geist, system-ui, sans-serif"
+        font-size="19" font-weight="800" text-anchor="middle" dominant-baseline="central">P</text>
+</svg>

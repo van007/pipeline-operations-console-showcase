@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pipeline Operations Console — AI pipeline management for oil &amp; gas</title>
+  <meta name="description" content="Pipeline Operations Console puts an entire pipeline network — monitoring, predictive maintenance, and regulatory compliance — into one AI-assisted console, at any network size." />
+
+  <!-- Share cards. Paths are relative because a project page serves from /<repo>/ and the
+       host name is not known until the repo exists; the crawlers resolve them against the
+       page URL. Add <link rel="canonical"> + og:url once the live URL is fixed. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pipeline Operations Console" />
+  <meta property="og:title" content="See your entire pipeline think." />
+  <meta property="og:description" content="Monitoring, predictive maintenance, and regulatory compliance in one AI-assisted console. All data on this page is simulated." />
+  <meta property="og:image" content="assets/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Pipeline Operations Console showcase: a dark console page headlined “See your entire pipeline think.”" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Resolve theme before first paint (no flash); gate scroll reveals the same way. -->
+  <script>(function(){var d=document.documentElement;try{var e=localStorage.getItem('theme');
+    if(e!=='light'&&e!=='dark'){e=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}
+    d.dataset.theme=e;}catch(_){d.dataset.theme='dark';}
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('js-reveal');}})();</script>
+
+  <!-- Fonts: Bricolage Grotesque (display) · Geist (sans) · Geist Mono (mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/site.css" />
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div aria-hidden="true" class="bg-grid"></div>
+  <div aria-hidden="true" class="bg-grain"></div>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="logo-tile">P</span>
+        <span style="display:flex;flex-direction:column;line-height:1;">
+          <span class="brand-name">Pipeline Operations Console</span>
+          <span class="brand-sub">AI pipeline management</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a class="navlink" href="#problem">Problem</a>
+        <a class="navlink" href="#system">System</a>
+        <a class="navlink" href="#intelligence">Intelligence</a>
+        <a class="navlink" href="#proof">Proof</a>
+        <a class="navlink" href="#compliance">Compliance</a>
+        <!-- Six links is the ceiling: a seventh wraps the 64px header at 1024–1200px. -->
+        <a class="navlink" href="#architecture">Under the hood</a>
+      </nav>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.6M12 19v2.6M21.6 12H19M5 12H2.4M18.8 5.2l-1.8 1.8M7 17l-1.8 1.8M18.8 18.8L17 17M7 7 5.2 5.2"/></svg>
+        <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.2 8.2 0 0 1 9.8 3.5a8.2 8.2 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- tabindex="-1" so the skip link moves focus, not just the scroll position. -->
+  <main class="wrap" id="main" tabindex="-1">
+    <span id="top"></span>
+
+    <!-- ============================= HERO ============================= -->
+    <!--
+      VISUAL DECISIONS (Phase 1, binding on Phases 2–5)
+      · Everything is inline SVG in the design language's icon grammar. No screenshots
+        anywhere — they leak UI, don't theme, and date badly. assets/ stays absent.
+      · Hero motif: a stylized thin-line pipeline network — 5 trunk paths crossing a
+        wide viewBox, node dots at junctions, each path stroked from the risk ramp
+        (minimal → critical) with exactly one accent segment. Slow dash-offset drift
+        suggests flow; static under prefers-reduced-motion. Same geometry is reused,
+        made interactive, as Vignette A in §04 — drawn once, not twice.
+      · §02 card wells: 120×60 schematics (map trace / bar-and-line KPI / alert stack).
+      · §06: two inline-SVG panels per the Phase 5 spec.
+
+      CANONICAL FICTIONAL FIGURES (chosen once here, reused verbatim everywhere)
+      1,284 segments · 62 trunk lines · 9,600 km · 5-second refresh · 7 risk factors
+      11-day median warning · 92% of flags confirmed · report in 4s vs ~4h
+      ₹2–3 crore ≈ US$300k/day deferred throughput on a mid-size trunk outage
+
+      SCALE IS NEVER STATED AS A PRODUCT LIMIT. The figures above describe the demo
+      network only; every line of copy says "every segment on every line" and treats
+      1,284 as one size among many. Both SVGs draw a readable sample, not the network.
+    -->
+    <section class="block hero" id="hero" style="padding-top:3.5rem;">
+      <!-- Orb stays inside the wrap; a negative right offset overflows the page at narrow widths. -->
+      <div class="glow" aria-hidden="true" style="top:-60px;right:0;height:420px;width:min(420px,100%);"></div>
+      <h1 class="display rise">See your entire pipeline <span class="spark">think</span>.</h1>
+      <p class="lede rise" style="animation-delay:.08s;margin-top:1.5rem;">
+        Pipeline Operations Console watches every segment on every trunk line in real time —
+        forty of them or four thousand — scores where the next failure is forming, and answers
+        plain-English questions about any of it, in one screen a control room can read on day one.
+      </p>
+      <div class="btn-row rise" style="animation-delay:.14s">
+        <a class="btn btn-primary" href="#proof">See it in action <span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#system">How it works</a>
+      </div>
+      <div class="tag-row rise" style="animation-delay:.2s">
+        <span class="tag">Oil &amp; gas</span>
+        <span class="tag">AI-assisted</span>
+        <span class="tag tag-strong"><span class="dot"></span>Scales to 1,000s of segments</span>
+      </div>
+
+      <!--
+        Hero network motif. Five trunk lines crossing two station risers — a readable slice of a
+        far larger network, never a picture of the whole thing; nodes carry the risk ramp; the
+        accent path has a drifting dash to suggest flow. Geometry is deliberately reusable —
+        Phase 4's Vignette A makes these same paths/nodes interactive.
+      -->
+      <svg class="hero-art rise" style="animation-delay:.26s" viewBox="0 0 1200 400" fill="none"
+           stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+           role="img" aria-label="Schematic slice of a pipeline network crossing two stations, its segments marked with risk-coloured nodes and one line highlighted to show flow.">
+        <!-- terminals -->
+        <g opacity=".55"><path d="M40 104v32M40 160v32M40 234v32M40 302v32M40 350v32"/>
+          <path d="M1160 24v32M1160 114v32M1160 252v32M1160 328v32M1160 356v32"/></g>
+        <!-- trunk lines -->
+        <g opacity=".5">
+          <path d="M40 120 Q170 40 300 88 Q470 150 640 96 Q760 58 880 60 Q1020 62 1160 40"/>
+          <path d="M40 176 Q180 210 300 150 Q460 96 640 138 Q770 172 880 172 Q1030 172 1160 130"/>
+          <path d="M40 318 Q180 276 300 300 Q470 344 640 330 Q770 320 880 314 Q1020 306 1160 344"/>
+          <path d="M40 366 Q190 396 300 358 Q480 318 640 352 Q780 380 880 350 Q1030 322 1160 372"/>
+          <path d="M300 88v270M880 60v290"/>
+        </g>
+        <!-- T3 — the one accent path; the flow dash rides its dimmed base -->
+        <g class="accent" stroke="currentColor">
+          <path d="M40 250 Q180 292 300 244 Q480 186 640 210 Q770 230 880 226 Q1020 220 1160 268" opacity=".38"/>
+          <path class="flow" d="M40 250 Q180 292 300 244 Q480 186 640 210 Q770 230 880 226 Q1020 220 1160 268" stroke-width="2.4"/>
+        </g>
+        <!-- nodes, coloured by the risk ramp -->
+        <g stroke="none" fill="currentColor">
+          <circle class="r-min" cx="300" cy="88" r="4"/><circle class="r-low" cx="300" cy="150" r="4"/>
+          <circle class="r-med" cx="300" cy="244" r="4"/><circle class="r-min" cx="300" cy="300" r="4"/>
+          <circle class="r-low" cx="300" cy="358" r="4"/>
+          <circle class="r-low" cx="880" cy="60" r="4"/><circle class="r-high" cx="880" cy="172" r="4"/>
+          <circle class="r-crit" cx="880" cy="226" r="5.5"/><circle class="r-min" cx="880" cy="314" r="4"/>
+          <circle class="r-min" cx="880" cy="350" r="4"/>
+        </g>
+        <!-- mono micro-labels -->
+        <g class="lbl" opacity=".75">
+          <text x="300" y="70" text-anchor="middle">STN 1</text>
+          <text x="880" y="42" text-anchor="middle">STN 2</text>
+          <text x="900" y="252">B7 · 88%</text>
+          <text x="282" y="234" text-anchor="end">C3</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- =========================== 01 PROBLEM ========================== -->
+    <section class="block" id="problem">
+      <div class="eyebrow rise"><span class="idx">01</span><span class="rule"></span><span>The problem</span></div>
+      <h2 class="display rise" style="animation-delay:.06s">Pipelines fail quietly, then expensively</h2>
+      <p class="lede rise" style="animation-delay:.12s">
+        A pipeline rarely announces a failure. It thins, drifts and creaks for months first —
+        and almost every one of those months leaves a trace in data somebody already owns.
+      </p>
+
+      <div class="grid cols-3 rise" style="animation-delay:.16s;margin:2.5rem 0 3rem;gap:1.5rem;">
+        <div><div class="meta-key">90 days</div>
+          <p class="meta-val">Typical gap between manual inspection walks.</p></div>
+        <div><div class="meta-key">6 systems</div>
+          <p class="meta-val">Where the answer usually lives — none of them talking.</p></div>
+        <div><div class="meta-key">~4 hours</div>
+          <p class="meta-val">Assembling one monthly compliance report by hand.</p></div>
+      </div>
+
+      <p class="muted rise" style="animation-delay:.2s">
+        Corrosion thins a wall over a year. A pressure drop hides inside normal variance. A
+        soil-movement note sits in a PDF nobody opened. By the time an alarm trips, the cheap
+        window for fixing it has closed and the expensive one has opened.
+      </p>
+      <p class="muted rise" style="animation-delay:.24s">
+        The readings that would have caught it earlier are scattered across SCADA histories,
+        inspection spreadsheets, maintenance tickets and regulator submissions — each in its
+        own tool, with its own login. Nobody's job is to sit and correlate them, so nobody does.
+      </p>
+      <p class="muted rise" style="animation-delay:.28s">
+        So teams do the rational thing: inspect on a fixed calendar, react when something
+        trips, and lose the last week of every month to paperwork. It works, until it doesn't.
+      </p>
+    </section>
+
+    <!-- =========================== 02 SYSTEM =========================== -->
+    <section class="block" id="system">
+      <div class="eyebrow rise"><span class="idx">02</span><span class="rule"></span><span>The system</span></div>
+      <h2 class="display rise" style="animation-delay:.06s">One console for the whole network</h2>
+      <p class="lede rise" style="animation-delay:.12s">
+        Every segment, every reading, every open action — on one screen that keeps updating
+        while you look at it.
+      </p>
+
+      <div class="grid cols-3" style="margin-top:2.5rem;">
+        <article class="card-lg rise" style="animation-delay:.16s">
+          <div class="well">
+            <!-- map trace: a route with junction nodes, one accent leg -->
+            <svg width="120" height="60" viewBox="0 0 120 60" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 44 Q26 22 44 34 Q62 46 78 28 Q92 13 112 20"/>
+              <path d="M44 34v14M78 28v-14" opacity=".6"/>
+              <circle cx="44" cy="34" r="2.4" fill="currentColor" stroke="none" opacity=".7"/>
+              <g class="accent" stroke="currentColor"><path d="M78 28 Q92 13 112 20"/>
+                <circle cx="78" cy="28" r="2.6" fill="currentColor" stroke="none"/></g>
+            </svg>
+          </div>
+          <h3 class="name">Live map &amp; monitoring</h3>
+          <p class="cat">Whole network · 5-second refresh</p>
+          <p class="card-body">
+            Every segment on every line, drawn to route and coloured by risk — fifty of them or
+            several thousand, the view is the same and so is the load time. Flow, pressure and
+            temperature refresh every five seconds, so the map on the wall is the network as it
+            is now, not as it was at the last shift handover.
+          </p>
+        </article>
+
+        <article class="card-lg rise" style="animation-delay:.22s">
+          <div class="well">
+            <!-- KPI: bars under a trend line -->
+            <svg width="120" height="60" viewBox="0 0 120 60" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 48h100" opacity=".5"/>
+              <path d="M22 48v-12M38 48v-20M54 48v-9M70 48v-24M86 48v-16M102 48v-29"/>
+              <g class="accent" stroke="currentColor"><path d="M22 30 L38 24 L54 27 L70 16 L86 19 L102 10"/>
+                <circle cx="102" cy="10" r="2.6" fill="currentColor" stroke="none"/></g>
+            </svg>
+          </div>
+          <h3 class="name">Operations dashboard</h3>
+          <p class="cat">Throughput · uptime · load</p>
+          <p class="card-body">
+            Throughput, uptime, open alerts and maintenance load in one glance, each with the
+            trend that produced it. Drill from a headline number to the segment behind it in two
+            clicks — no export, no analyst in the middle.
+          </p>
+        </article>
+
+        <article class="card-lg rise" style="animation-delay:.28s">
+          <div class="well">
+            <!-- alert stack: ranked rows, top one flagged -->
+            <svg width="120" height="60" viewBox="0 0 120 60" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="14" y="30" width="92" height="12" rx="3" opacity=".6"/>
+              <rect x="14" y="46" width="92" height="12" rx="3" opacity=".4"/>
+              <path d="M22 36h30M22 52h22" opacity=".6"/>
+              <g class="accent" stroke="currentColor">
+                <rect x="14" y="14" width="92" height="12" rx="3"/>
+                <path d="M22 22.5 26.4 15l4.4 7.5z"/><path d="M38 20h30"/>
+              </g>
+            </svg>
+          </div>
+          <h3 class="name">Smart alerts</h3>
+          <p class="cat">Ranked by consequence</p>
+          <p class="card-body">
+            Alerts ranked by what they will cost, not by what tripped first. Each one arrives with
+            the reading that raised it, the segment's inspection history, and the action that
+            resolved it last time.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================== 03 INTELLIGENCE ======================== -->
+    <section class="block" id="intelligence">
+      <div class="eyebrow rise"><span class="idx">03</span><span class="rule"></span><span>Intelligence</span></div>
+      <h2 class="display rise" style="animation-delay:.06s">Ask it anything. It answers from your data.</h2>
+      <p class="lede rise" style="animation-delay:.12s">
+        This isn't a chat window bolted onto a dashboard. The assistant reads the same live
+        network state your operators do, and it shows which segments it read.
+      </p>
+
+      <div class="grid cols-3" style="margin-top:2.5rem;">
+        <article class="card rise" style="animation-delay:.16s">
+          <h3 class="card-title"><span class="sq" aria-hidden="true"></span>Console assistant</h3>
+          <p class="card-body">
+            Ask in plain English — "which segments should I inspect this week?" — and get an
+            answer built from current readings, with the segments it used listed underneath. No
+            query language, no ticket to the reporting team, no waiting until Thursday.
+          </p>
+        </article>
+
+        <article class="card rise" style="animation-delay:.22s">
+          <h3 class="card-title"><span class="sq" aria-hidden="true"></span>Predictive maintenance</h3>
+          <p class="card-body">
+            Every segment carries a failure-risk score built from seven factors: wall-thickness
+            trend, pressure variance, age, soil conditions, inspection history, throughput load,
+            and prior incidents on the same line. Risk moves before the pipe does.
+          </p>
+        </article>
+
+        <article class="card rise" style="animation-delay:.28s">
+          <h3 class="card-title"><span class="sq" aria-hidden="true"></span>Anomaly detection</h3>
+          <p class="card-body">
+            Each segment is judged against its own history, so a reading that's ordinary on a
+            forty-year-old line still flags on a new one. Deviations surface in seconds with the
+            context around them, not as a bare threshold breach at 3am.
+          </p>
+        </article>
+      </div>
+
+      <!--
+        Static staging of the exchange — same .convo/.prose markup Vignette B animates in §04,
+        with a different question so the page never asks the same thing twice.
+      -->
+      <div class="panel rise" style="animation-delay:.32s;margin-top:1rem;">
+        <p class="mono-lbl" style="margin:0 0 1.25rem;">Console assistant · simulated</p>
+        <div class="convo">
+          <div class="prose">
+            <blockquote>Which segments need attention before the monsoon?</blockquote>
+            <p>
+              Four. B7 and B8 sit in the soil-movement corridor and have both drifted past 70%
+              risk since the last walk. C3's wall-thickness trend has been falling for three
+              quarters and it carries the highest throughput on that line. A11 is the outlier —
+              low risk, but its PESO safety inspection lapses in eleven days. I'd bundle B7, B8
+              and C3 into one crew rotation and schedule A11 separately.
+            </p>
+          </div>
+          <div class="convo-src">
+            <p class="mono-lbl">Read from</p>
+            <span class="tag">B7</span><span class="tag">B8</span><span class="tag">C3</span>
+            <span class="tag">A11</span><span class="tag">Inspection log</span>
+            <span class="tag">Soil survey 2024</span>
+          </div>
+        </div>
+      </div>
+      <p class="note rise" style="animation-delay:.36s">Simulated — responses are scripted for this showcase.</p>
+    </section>
+
+    <!-- ============================ 04 PROOF =========================== -->
+    <section class="block" id="proof">
+      <div class="eyebrow rise"><span class="idx">04</span><span class="rule"></span><span>Proof</span></div>
+      <h2 class="display rise" style="animation-delay:.06s">From signal to decision in minutes</h2>
+      <p class="lede rise" style="animation-delay:.12s">
+        Three moments from an ordinary working day, running right here in your browser. The
+        data is invented for this showcase; the mechanics are the ones the console ships with.
+      </p>
+
+      <!--
+        All three vignettes are driven by js/vignettes.js from data/showcase.json — every
+        number below traces to that file. The static frame (stations, terminals) lives here;
+        segments, chips, ticker rows and stat tiles are rendered from the data.
+      -->
+
+      <!-- —————————————— A · Live network —————————————— -->
+      <section class="panel vig rise" style="animation-delay:.16s" aria-labelledby="vigA">
+        <div class="vig-head">
+          <h3 class="mono-lbl" id="vigA">A · Live network</h3>
+          <p class="mono-lbl" id="netCount">Simulated network</p>
+        </div>
+        <p class="vig-lede">
+          Fifteen segments sampled from a 1,284-segment demo network — enough to read at this
+          size. Hover or tab to any of them to see what the console sees: risk score, current
+          flow, and the note from its last inspection. The pulsing ones we'd walk today.
+        </p>
+        <div class="net-wrap" id="netWell">
+          <div class="net">
+          <svg viewBox="0 0 1200 380" fill="none" stroke-linecap="round" stroke-linejoin="round"
+               role="group" aria-label="Interactive schematic of fifteen pipeline segments sampled from the demo network, coloured by failure risk.">
+            <g class="net-frame" aria-hidden="true" stroke="currentColor" stroke-width="1.5">
+              <path d="M40 44v292M1160 44v292"/>
+              <path d="M400 40v304M800 40v304" opacity=".55"/>
+              <text class="lbl" x="400" y="24" text-anchor="middle">STN 1</text>
+              <text class="lbl" x="800" y="24" text-anchor="middle">STN 2</text>
+            </g>
+            <g id="netSegs" stroke-width="1.5"></g>
+          </svg>
+          </div>
+          <!-- Visual echo of each segment's aria-label, so it stays out of the a11y tree.
+               Sits outside .net because .net scrolls below 640px; this stays put. -->
+          <div class="tip" id="netTip" aria-hidden="true" hidden></div>
+        </div>
+        <div class="legend" id="netLegend" aria-hidden="true"></div>
+        <p class="faint vig-fallback">This vignette needs JavaScript.</p>
+      </section>
+
+      <!-- —————————————— B · Ask the console —————————————— -->
+      <section class="panel vig rise" style="animation-delay:.2s" id="vigAsk" aria-labelledby="vigB">
+        <div class="vig-head">
+          <h3 class="mono-lbl" id="vigB">B · Ask the console</h3>
+          <button class="btn btn-ghost btn-sm" id="askBtn" type="button">Ask again</button>
+        </div>
+        <p class="vig-lede">
+          A real question, answered from network state, with its sources attached. Run it as
+          often as you like — the answer is scripted, the shape of it is not.
+        </p>
+        <div class="convo">
+          <div class="prose">
+            <blockquote id="askQ"></blockquote>
+            <p id="askA"></p>
+          </div>
+          <div class="convo-src" id="askSrc"></div>
+        </div>
+        <p class="mono-lbl vig-status" id="askStatus" aria-live="polite"></p>
+        <p class="note">Simulated — responses are scripted for this showcase.</p>
+        <p class="faint vig-fallback">This vignette needs JavaScript.</p>
+      </section>
+
+      <!-- —————————————— C · One-click report —————————————— -->
+      <section class="panel vig rise" style="animation-delay:.24s" aria-labelledby="vigC">
+        <div class="vig-head">
+          <h3 class="mono-lbl" id="vigC">C · One-click report</h3>
+          <button class="btn btn-ghost btn-sm" id="repBtn" type="button">Generate report</button>
+        </div>
+        <p class="vig-lede">
+          Watch a month-end compliance report assemble itself: gather the readings, check them
+          against the framework, write the summary. Four seconds, one button.
+        </p>
+        <div class="rep-grid">
+          <ol class="ticker" id="repTicker" aria-live="polite"></ol>
+          <div class="rep" id="repOut" hidden></div>
+        </div>
+        <p class="faint vig-fallback">This vignette needs JavaScript.</p>
+      </section>
+
+      <div class="stats rise" id="metrics" style="animation-delay:.28s"></div>
+      <p class="note rise" style="animation-delay:.3s">All figures illustrative, from simulated data.</p>
+    </section>
+
+    <!-- ========================= 05 COMPLIANCE ========================= -->
+    <section class="block" id="compliance">
+      <div class="eyebrow rise"><span class="idx">05</span><span class="rule"></span><span>Compliance</span></div>
+      <h2 class="display rise" style="animation-delay:.06s">Compliance built in, not bolted on</h2>
+      <p class="lede rise" style="animation-delay:.12s">
+        Frameworks differ by country and get rewritten every few years; what they demand
+        underneath — evidence, attached to the right asset, at the time it was generated —
+        does not. The Indian set ships configured. The table is what "built in" means for any
+        of them.
+      </p>
+
+      <table class="ref rise" style="animation-delay:.16s;margin-top:2.5rem;">
+        <thead>
+          <tr><th scope="col">Framework</th><th scope="col">What it means for you</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PNGRB T4S</td>
+            <td><b>Pipeline integrity standards.</b> Integrity data is recorded as it is generated,
+              against the segment it came from. The submission becomes a filter over records you
+              already hold, instead of a month of assembly work in a spreadsheet.</td>
+          </tr>
+          <tr>
+            <td>OISD-STD-195</td>
+            <td><b>Inspection &amp; maintenance.</b> Intervals, findings and follow-up actions live
+              on the segment they belong to. An overdue inspection shows up as an alert on a
+              Tuesday, not as a finding in an audit.</td>
+          </tr>
+          <tr>
+            <td>PESO</td>
+            <td><b>Petroleum &amp; explosives safety.</b> Safety-critical events and their closure
+              trail are timestamped and exportable, so the evidence exists before anyone asks to
+              see it.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="callout rise" style="animation-delay:.2s">
+        <b>One shutdown you didn't have pays for the year.</b> Operators put a mid-size trunk-line
+        outage at ₹2–3 crore — roughly US$300,000 — a day in deferred throughput, before
+        penalties or remediation.
+        The console's whole job is to move an event like that from "handled well" to "never happened".
+      </p>
+      <p class="note rise" style="animation-delay:.24s">Cost range illustrative; your own figures will differ.</p>
+    </section>
+
+    <!-- ======================== 06 UNDER THE HOOD ====================== -->
+    <section class="block" id="architecture">
+      <div class="eyebrow rise"><span class="idx">06</span><span class="rule"></span><span>Under the hood</span></div>
+      <h2 class="display rise" style="animation-delay:.06s">Serious engineering, simple surface</h2>
+      <p class="lede rise" style="animation-delay:.12s">
+        The console is separated the way a control-room system should be: a fast operator
+        layer that only ever displays, a governed backend that holds every credential and
+        brokers every model call, and a clear line drawn between them.
+      </p>
+
+      <!--
+        GENERALIZED ARCHITECTURE ONLY — responsibilities and boundaries, never the build.
+        No vendor, library, framework, language, module or file name may appear anywhere in
+        §06, including the aria-labels and these comments. If a label could go on a job ad,
+        it is too specific for this page. Both panels are one inline SVG each, in the icon
+        grammar (1.7px stroke, round caps, currentColor, hairline node boxes, mono labels)
+        with exactly one accent path per panel. Coordinates: 776px of content between x=24
+        and x=800, with the right gutter (x=822) reserved for Panel A's accent bus.
+      -->
+      <div class="arch rise" style="animation-delay:.16s">
+        <h3 class="mono-lbl">Panel A · Layers &amp; trust boundary</h3>
+        <div class="arch-well">
+          <svg viewBox="0 0 860 610" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" role="img"
+               aria-label="Layered architecture diagram. Operator workspaces sit above an experience core, a set of domain services and a data layer. A dashed trust boundary separates that user space from the secure backend, where access control and an AI gateway run. One highlighted line traces an assistant request from the interface, down past every layer, into the gateway and across the boundary to a pluggable language model.">
+
+            <!-- band 1 · operator surfaces -->
+            <text class="band" x="24" y="20">OPERATOR SURFACES</text>
+            <g class="node">
+              <rect x="24" y="30" width="186" height="42" rx="8"/>
+              <rect x="220" y="30" width="186" height="42" rx="8"/>
+              <rect x="416" y="30" width="186" height="42" rx="8"/>
+              <rect x="612" y="30" width="186" height="42" rx="8"/>
+              <rect x="24" y="80" width="186" height="42" rx="8"/>
+              <rect x="220" y="80" width="186" height="42" rx="8"/>
+              <rect x="416" y="80" width="186" height="42" rx="8"/>
+              <rect x="612" y="80" width="186" height="42" rx="8"/>
+            </g>
+            <g class="tl" text-anchor="middle">
+              <text x="117" y="56">NETWORK MAP</text><text x="313" y="56">DASHBOARD</text>
+              <text x="509" y="56">ANALYTICS</text><text x="705" y="56">ALERTS</text>
+              <text x="117" y="106">MAINTENANCE</text><text x="313" y="106">COMPLIANCE</text>
+              <text x="509" y="106">REPORTS</text>
+            </g>
+            <!-- the assistant tile carries the accent square: it is where the one accent path starts -->
+            <rect x="628" y="97" width="8" height="8" rx="2" fill="var(--accent)" stroke="none"/>
+            <text class="tl" x="646" y="106">ASSISTANT</text>
+
+            <!-- band 2 · experience core -->
+            <path class="conn" pathLength="1" d="M412 122v36"/>
+            <text class="band" x="24" y="150">EXPERIENCE CORE</text>
+            <rect class="node" x="24" y="158" width="776" height="56" rx="8"/>
+            <text class="nm" x="44" y="184">Experience core</text>
+            <text class="cap" x="44" y="202">SESSION STATE · LIVE REFRESH · ROLE-AWARE NAVIGATION</text>
+
+            <!-- band 3 · domain services -->
+            <path class="conn" pathLength="1" d="M412 214v36"/>
+            <text class="band" x="24" y="242">DOMAIN SERVICES</text>
+            <g class="node">
+              <rect x="24" y="250" width="186" height="44" rx="8"/>
+              <rect x="220" y="250" width="186" height="44" rx="8"/>
+              <rect x="416" y="250" width="186" height="44" rx="8"/>
+              <rect x="612" y="250" width="186" height="44" rx="8"/>
+            </g>
+            <g class="tl" text-anchor="middle">
+              <text x="117" y="277">RISK SCORING</text><text x="313" y="277">ANOMALY DETECTION</text>
+              <text x="509" y="277">COMPLIANCE RULES</text><text x="705" y="277">REPORT GENERATION</text>
+            </g>
+
+            <!-- band 4 · data layer, with the sizing stat that keeps scale open-ended -->
+            <path class="conn" pathLength="1" d="M412 294v36"/>
+            <text class="band" x="24" y="322">DATA LAYER · SIZED TO THE DEPLOYMENT</text>
+            <rect class="node" x="24" y="330" width="776" height="62" rx="8"/>
+            <g class="node">
+              <rect x="44" y="344" width="150" height="30" rx="6"/>
+              <rect x="214" y="344" width="150" height="30" rx="6"/>
+              <rect x="384" y="344" width="170" height="30" rx="6"/>
+            </g>
+            <g opacity=".7"><path d="M198 359h12M206 355l4 4-4 4M368 359h12M376 355l4 4-4 4"/></g>
+            <g class="cap" text-anchor="middle">
+              <text x="119" y="363">INGEST</text><text x="289" y="363">NORMALIZE</text>
+              <text x="469" y="363">NETWORK MODEL</text>
+            </g>
+            <text class="cap" x="780" y="363" text-anchor="end">1,000s OF SEGMENTS</text>
+
+            <!-- the boundary. Ordinary traffic crosses it here; the accent path crosses at the gutter. -->
+            <path class="conn" pathLength="1" d="M212 392v54"/>
+            <text class="band" x="24" y="411">USER SPACE ▲</text>
+            <path class="bound" d="M24 418h812"/>
+            <text class="band" x="24" y="437">SECURE BACKEND ▼</text>
+
+            <!-- band 6 · secure backend -->
+            <g class="node">
+              <rect x="24" y="446" width="376" height="60" rx="8"/>
+              <rect x="424" y="446" width="376" height="60" rx="8"/>
+            </g>
+            <text class="nm" x="44" y="474">Access control</text>
+            <text class="cap" x="44" y="492">VERIFIED SERVER-SIDE · SHORT-LIVED SESSION</text>
+            <text class="nm" x="444" y="474">AI gateway</text>
+            <text class="cap" x="444" y="492">CREDENTIAL CUSTODY · REQUEST POLICY · AUDIT</text>
+
+            <!-- band 7 · the model, drawn dashed: external, swappable, not ours -->
+            <text class="band" x="24" y="570">MODEL PROVIDER</text>
+            <rect class="node node-open" x="424" y="538" width="376" height="52" rx="8"/>
+            <text class="nm" x="444" y="566">Language model</text>
+            <text class="cap" x="444" y="583">PLUGGABLE · HOSTED OR ON-PREMISE</text>
+
+            <!-- THE one accent path: assistant → gateway → model. Everything else stays faint. -->
+            <g class="accent" stroke="currentColor">
+              <path class="flow-path" pathLength="1" stroke-width="2.2"
+                    d="M798 101H822V476H806M612 506v26"/>
+              <path stroke-width="2.2" d="M808 471l-7 5 7 5M606 527l6 7 6-7"/>
+              <text class="cap" x="812" y="292" text-anchor="middle"
+                    transform="rotate(-90 812 292)">AI REQUEST</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="arch rise" style="animation-delay:.2s">
+        <h3 class="mono-lbl">Panel B · Request flow</h3>
+        <div class="arch-well">
+          <svg viewBox="0 0 860 205" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round" role="img"
+               aria-label="Request flow in four stages, left to right: the operator's console in the browser, which holds no credentials; secure delivery of the application over an encrypted connection; governed backend services that verify the session, apply policy and broker every AI call; and the configured language model. A highlighted return line shows the response streaming back to the operator along the same path.">
+            <text class="band" x="24" y="24">REQUEST FLOW · LEFT TO RIGHT</text>
+            <g class="node">
+              <rect x="24" y="44" width="177" height="112" rx="8"/>
+              <rect x="235" y="44" width="177" height="112" rx="8"/>
+              <rect x="446" y="44" width="177" height="112" rx="8"/>
+              <rect x="657" y="44" width="177" height="112" rx="8"/>
+            </g>
+            <g class="conn" opacity=".7">
+              <path pathLength="1" d="M205 100h22M413 100h22M624 100h22"/>
+            </g>
+            <g opacity=".7"><path d="M223 96l4 4-4 4M431 96l4 4-4 4M642 96l4 4-4 4"/></g>
+
+            <text class="cap" x="38" y="70">01 · OPERATOR</text>
+            <g class="bd"><text x="38" y="94">The console in the</text>
+              <text x="38" y="110">browser. No credentials</text>
+              <text x="38" y="126">or model keys, ever.</text></g>
+
+            <text class="cap" x="249" y="70">02 · DELIVERY</text>
+            <g class="bd"><text x="249" y="94">Served over an</text>
+              <text x="249" y="110">encrypted connection</text>
+              <text x="249" y="126">from a hardened tier.</text></g>
+
+            <text class="cap" x="460" y="70">03 · GOVERNANCE</text>
+            <g class="bd"><text x="460" y="94">Session verified, policy</text>
+              <text x="460" y="110">applied, every model</text>
+              <text x="460" y="126">call brokered and logged.</text></g>
+
+            <text class="cap" x="671" y="70">04 · MODEL</text>
+            <g class="bd"><text x="671" y="94">The configured model</text>
+              <text x="671" y="110">answers. Swap the</text>
+              <text x="671" y="126">provider, nothing else</text>
+              <text x="671" y="142">changes.</text></g>
+
+            <!-- THE one accent path: the answer coming home the way it went out -->
+            <g class="accent" stroke="currentColor">
+              <path class="flow-path" pathLength="1" stroke-width="2.2" d="M746 156v30H112v-22"/>
+              <path stroke-width="2.2" d="M107 170l5-7 5 7"/>
+              <text class="cap" x="430" y="180" text-anchor="middle">RESPONSE STREAMS BACK ALONG THE SAME PATH</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tag-row rise" style="animation-delay:.24s;margin-top:1.5rem;">
+        <span class="tag tag-strong"><span class="dot"></span>Credentials never reach the browser</span>
+        <span class="tag">Access verified server-side</span>
+        <span class="tag">Model provider is swappable</span>
+      </div>
+      <div class="tag-row rise" style="animation-delay:.26s;margin-top:0.75rem;">
+        <span class="tag">Application</span>
+        <span class="tag">Secure backend</span>
+        <span class="tag">Dashed box · external</span>
+        <span class="tag">Dashed rule · trust boundary</span>
+      </div>
+
+      <!-- 3 mono-labelled capability columns — the infographic in words, for skimmers -->
+      <div class="grid cols-3 rise" style="animation-delay:.28s;margin-top:3rem;gap:1.5rem;">
+        <div>
+          <h3 class="meta-key">Real-time operations layer</h3>
+          <p class="meta-val">
+            Every workspace — map, dashboards, alerts, maintenance, compliance, reports — runs
+            off one live view of the network that refreshes on a fixed cycle. It loads fast, it
+            holds no secrets, and it stays readable at any network size.
+          </p>
+        </div>
+        <div>
+          <h3 class="meta-key">Governed AI layer</h3>
+          <p class="meta-val">
+            Model calls are brokered by the backend, grounded in current network state, and
+            logged. Credentials never reach the browser, and the language model itself is a
+            swappable component — hosted or on your own infrastructure.
+          </p>
+        </div>
+        <div>
+          <h3 class="meta-key">Server-side access control</h3>
+          <p class="meta-val">
+            Access is verified on the server and issued as a short-lived session. The client is
+            never the authority on who gets in.
+          </p>
+        </div>
+      </div>
+
+      <p class="note rise" style="animation-delay:.3s">
+        Shown as a reference architecture — the separation and the guarantees are the product
+        decision; the components behind each box are chosen per deployment.
+      </p>
+    </section>
+
+    <!-- ========================== 07 NEXT STEP ========================= -->
+    <section class="block" id="contact">
+      <div class="eyebrow rise"><span class="idx">07</span><span class="rule"></span><span>Next step</span></div>
+      <h2 class="display rise" style="animation-delay:.06s">See it live</h2>
+      <p class="lede rise" style="animation-delay:.12s">
+        The fastest way to judge this is half an hour against a network you already know.
+      </p>
+
+      <!-- Dashed card = the design language's open invitation: visibly not a finished thing.
+           No pitch copy inside it — the card is the door, the section above already made the
+           case. Keeping the well and the plus mark so it still reads as the invitation pattern. -->
+      <div class="card-lg dashed rise" style="animation-delay:.2s;max-width:44rem;margin-top:2.5rem;">
+        <div class="well" style="aspect-ratio:auto;padding:1.5rem 0;border-style:dashed;">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M20 11v18M11 20h18"/>
+          </svg>
+        </div>
+        <div class="btn-row" style="margin:1.5rem 0 0;">
+          <a class="btn btn-primary" href="https://varunnidhi.com/#contact">Get in Touch <span class="arw" aria-hidden="true">→</span></a>
+          <a class="sharepill" href="https://varunnidhi.com">varunnidhi.com <span class="arw" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Pipeline Operations Console · Showcase</span>
+      <span>All data shown is simulated</span>
+    </footer>
+  </main>
+
+  <script src="js/theme.js" defer></script>
+  <script src="js/reveal.js" defer></script>
+  <script src="js/vignettes.js" defer></script>
+</body>
+</html>

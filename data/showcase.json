@@ -1,0 +1,60 @@
+{
+  "_": "Fictional data for the §04 vignettes. Every number shown on the page comes from here. Nothing in this file describes a real network, a real reading, or a real deployment. The 15 segments below are a readable sample of the demo network, not its size — `total` and `lines` are what the console is scoped to, and they are strings so they can carry any magnitude and separator.",
+
+  "network": {
+    "shown": 15,
+    "total": "1,284",
+    "lines": "62",
+    "segments": [
+      { "id": "A1",  "d": "M60 50 Q230 74 400 66",     "risk": 12, "flow": "820 m³/h",   "inspected": "31 days ago",  "note": "Coating survey clean. No action open." },
+      { "id": "A4",  "d": "M400 66 Q600 38 800 44",    "risk": 34, "flow": "805 m³/h",   "inspected": "58 days ago",  "note": "Minor CP anomaly logged; re-check next cycle." },
+      { "id": "A11", "d": "M800 44 Q970 64 1140 58",   "risk": 21, "flow": "798 m³/h",   "inspected": "44 days ago",  "note": "PESO safety inspection lapses in 11 days." },
+
+      { "id": "B2",  "d": "M60 118 Q230 94 400 100",   "risk": 47, "flow": "1,340 m³/h", "inspected": "72 days ago",  "note": "Wall thickness steady since the last inline run." },
+      { "id": "B7",  "d": "M400 100 Q600 136 800 128", "risk": 88, "flow": "1,180 m³/h", "inspected": "96 days ago",  "note": "Soil-movement corridor. 3.1 mm wall loss since the last run." },
+      { "id": "B8",  "d": "M800 128 Q970 102 1140 110","risk": 74, "flow": "1,175 m³/h", "inspected": "96 days ago",  "note": "Soil-movement corridor. Pressure variance climbing." },
+
+      { "id": "C1",  "d": "M60 186 Q230 210 400 200",  "risk": 18, "flow": "2,010 m³/h", "inspected": "27 days ago",  "note": "Inline inspection clear end to end." },
+      { "id": "C9",  "d": "M400 200 Q600 168 800 176", "risk": 55, "flow": "1,995 m³/h", "inspected": "63 days ago",  "note": "Weld anomaly under watch at km 14." },
+      { "id": "C3",  "d": "M800 176 Q970 200 1140 192","risk": 71, "flow": "2,040 m³/h", "inspected": "88 days ago",  "note": "Wall-thickness trend falling three quarters; highest load on the line." },
+
+      { "id": "D2",  "d": "M60 254 Q230 230 400 238",  "risk": 29, "flow": "640 m³/h",   "inspected": "19 days ago",  "note": "Routine walk complete, nothing outstanding." },
+      { "id": "D5",  "d": "M400 238 Q600 270 800 262", "risk": 62, "flow": "628 m³/h",   "inspected": "67 days ago",  "note": "Valve station cycling more often than expected." },
+      { "id": "D8",  "d": "M800 262 Q970 238 1140 246","risk": 15, "flow": "631 m³/h",   "inspected": "12 days ago",  "note": "New spool installed last year. Baseline good." },
+
+      { "id": "E3",  "d": "M60 322 Q230 346 400 336",  "risk": 41, "flow": "1,470 m³/h", "inspected": "51 days ago",  "note": "River crossing depth of cover verified." },
+      { "id": "E7",  "d": "M400 336 Q600 302 800 310", "risk": 26, "flow": "1,462 m³/h", "inspected": "38 days ago",  "note": "Cathodic protection within range." },
+      { "id": "E11", "d": "M800 310 Q970 334 1140 328","risk": 68, "flow": "1,455 m³/h", "inspected": "79 days ago",  "note": "Coating defect flagged near km 32." }
+    ]
+  },
+
+  "ask": {
+    "question": "Why is B7 flagged, and what should we do about it?",
+    "answer": "B7 is at 88% — the highest score on the network. Three of the seven risk factors moved together: 3.1 mm of wall loss since the last inline run, pressure variance up sharply against its own baseline, and a soil-movement note filed against that corridor. On its own each one is unremarkable. Together they are the pattern that ran ahead of the last event on this line. I would derate B7 to 80% of rated pressure today, pull its inline inspection forward, and walk the corridor with B8 in the same rotation — B8 sits in the same soil and is already at 74%.",
+    "sources": ["B7", "B8", "Risk model", "Inline run", "Soil survey", "Incident log"]
+  },
+
+  "report": {
+    "steps": [
+      "Gathering readings from 1,284 segments",
+      "Checking them against PNGRB T4S",
+      "Writing the summary"
+    ],
+    "title": "Monthly integrity summary",
+    "meta": "PNGRB T4S · OISD-STD-195",
+    "rows": [
+      ["Segments reporting", "1,284 / 1,284"],
+      ["Inspections closed this month", "214"],
+      ["Findings still open", "27"],
+      ["Highest risk segment", "B7 · 88%"]
+    ],
+    "payoff": "Assembled in 4.1s · replaces ≈4h of manual work"
+  },
+
+  "metrics": [
+    { "key": "Report assembly", "value": "4s",      "note": "for a report that used to take about four hours." },
+    { "key": "Median warning",  "value": "11 days", "note": "between a risk score moving and the failure it predicts." },
+    { "key": "Flag precision",  "value": "92%",     "note": "of flagged anomalies confirmed on inspection." },
+    { "key": "View freshness",  "value": "5s",      "note": "is the most stale the network view ever gets." }
+  ]
+}
